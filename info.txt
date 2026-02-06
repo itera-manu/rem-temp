@@ -1,0 +1,17 @@
+🔹 1. Descargar instalador Evergreen (64 bits)
+Ejecuta en PowerShell como Administrador:
+$wv2Url = "https://go.microsoft.com/fwlink/p/?LinkId=2124703"
+$dest = "C:\Temp\MicrosoftEdgeWebView2Runtime.exe"
+
+New-Item -ItemType Directory -Path C:\Temp -Force
+Invoke-WebRequest -Uri $wv2Url -OutFile $dest
+
+
+🔹 2. Instalar / actualizar silenciosamente
+Start-Process "C:\Temp\MicrosoftEdgeWebView2Runtime.exe" -ArgumentList "/silent /install" -Wait
+⏳ Tarda 1–2 minutos.
+
+
+🔎 PASO 3 — Verificar versión instalada
+Get-ItemProperty "HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\Microsoft EdgeWebView" |
+Select-Object DisplayVersion
